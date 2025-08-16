@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approval Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Loan Approval Prediction</h1>
+        <form method="post" action="/predict_form">
+            <label for="no_of_dependents">Number of Dependents:</label>
+            <input type="number" id="no_of_dependents" name="no_of_dependents" value="{{ no_of_dependents }}" required>
+
+            <label for="education">Education:</label>
+            <select id="education" name="education" required>
+                <option value="">Select</option>
+                <option value="Graduate" {% if education=="Graduate" %}selected{% endif %}>Graduate</option>
+                <option value="Not Graduate" {% if education=="Not Graduate" %}selected{% endif %}>Not Graduate</option>
+            </select>
+
+            <label for="self_employed">Self Employed:</label>
+            <select id="self_employed" name="self_employed" required>
+                <option value="">Select</option>
+                <option value="Yes" {% if self_employed=="Yes" %}selected{% endif %}>Yes</option>
+                <option value="No" {% if self_employed=="No" %}selected{% endif %}>No</option>
+            </select>
+            
+            </select>
+
+            <label for="income_annum">Annual Income:</label>
+            <input type="number" id="income_annum" name="income_annum" value="{{ income_annum }}" required>
+
+            <label for="loan_amount">Loan Amount:</label>
+            <input type="number" id="loan_amount" name="loan_amount" value="{{ loan_amount }}" required>
+
+            <label for="loan_term">Loan Term (in months):</label>
+            <input type="number" id="loan_term" name="loan_term" value="{{ loan_term }}" required>
+
+            <label for="cibil_score">CIBIL Score:</label>
+            <input type="number" id="cibil_score" name="cibil_score" value="{{ cibil_score }}" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction is not none %}
+            <div class="result">
+                <h2>Prediction Result:</h2>
+                {% if prediction == 1 %}
+                    <p class="approved">✅ Your loan is likely to be Approved!</p>
+                {% else %}
+                    <p class="rejected">❌ Your loan is likely to be Rejected.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
